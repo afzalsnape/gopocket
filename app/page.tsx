@@ -524,6 +524,12 @@ export default function Home() {
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} GoPocket. All rights reserved.</span>
             <span>Market values shown on this page are illustrative examples, not live quotes.</span>
+            <span className="footer-chart-attribution">
+              TradingView Lightweight Charts™ Copyright © 2025 TradingView, Inc.{" "}
+              <a href="https://www.tradingview.com/" target="_blank" rel="noreferrer">
+                TradingView
+              </a>
+            </span>
           </div>
         </div>
       </footer>

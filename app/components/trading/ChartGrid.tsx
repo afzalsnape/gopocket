@@ -101,7 +101,7 @@ function ChartPanel({
               {change >= 0 ? "+" : ""}{change.toFixed(2)}%
             </span>
           )}
-          <span className="gp-badge">DEMO</span>
+          <span className="gp-badge-demo">DEMO</span>
         </div>
         <span className="gp-chart-price">
           {instrument && snapshot ? formatPrice(snapshot.price, instrument.decimals) : ""}
@@ -201,14 +201,14 @@ export function ChartGrid({
   return (
     <div className="gp-grid-section">
       <div className="gp-grid-toolbar">
-        <div className="gp-layout-select">
-          <span className="gp-label"><LayoutGrid size={13} /> Layout</span>
-          <div className="gp-layout-buttons" role="group" aria-label="Chart layout">
+        <div className="gp-grid-layout-select">
+          <span className="gp-grid-layout-label"><LayoutGrid size={13} /> Layout</span>
+          <div className="gp-grid-layout-buttons" role="group" aria-label="Chart layout">
             {(["4x", "2x", "1x"] as ChartLayout[]).map((value) => (
               <button
                 key={value}
                 type="button"
-                className={layout === value ? "gp-layout-btn active" : "gp-layout-btn"}
+                className={layout === value ? "gp-grid-layout-btn active" : "gp-grid-layout-btn"}
                 onClick={() => changeLayout(value)}
                 aria-pressed={layout === value}
               >
@@ -218,48 +218,48 @@ export function ChartGrid({
           </div>
         </div>
 
-        <details className="gp-overlay-menu">
-          <summary className="gp-overlay-trigger" aria-label="Choose chart overlays">
+        <details className="gp-grid-overlay-menu">
+          <summary className="gp-grid-overlay-trigger" aria-label="Choose chart overlays">
             <Layers size={13} />
             <span>Overlays</span>
-            <span className="gp-overlay-count">{overlays.filter((overlay) => overlay.enabled).length}</span>
-            <ChevronDown className="gp-overlay-chevron" size={12} />
+            <span className="gp-grid-overlay-count">{overlays.filter((overlay) => overlay.enabled).length}</span>
+            <ChevronDown className="gp-grid-overlay-chevron" size={12} />
           </summary>
-          <div className="gp-overlay-dropdown" role="group" aria-label="Chart overlays">
-            <span className="gp-label">Add to charts</span>
+          <div className="gp-grid-overlay-dropdown" role="group" aria-label="Chart overlays">
+            <span className="gp-grid-layout-label">Add to charts</span>
             {INDICATOR_OPTIONS.filter((item) => item.type !== "Volume").map((option) => {
               const active = overlays.some((overlay) => overlay.id === option.label && overlay.enabled);
               return (
-                <label key={option.label} className="gp-overlay-option">
+                <label key={option.label} className="gp-grid-overlay-option">
                   <input
                     type="checkbox"
                     checked={active}
                     onChange={() => toggleOverlay(option.label)}
                     disabled={!onOverlaysChange}
                   />
-                  <span className="gp-overlay-color" style={{ backgroundColor: option.color }} />
-                  <span className="gp-overlay-option-label">{option.label}</span>
+                  <span className="gp-grid-overlay-color" style={{ backgroundColor: option.color }} />
+                  <span className="gp-grid-overlay-option-label">{option.label}</span>
                 </label>
               );
             })}
-            <span className="gp-overlay-note">Volume remains visible in its chart pane.</span>
+            <span className="gp-grid-overlay-note">Volume remains visible in its chart pane.</span>
           </div>
         </details>
 
         {layout === "1x" && (
           <div className="gp-grid-selectors">
-            <label className="gp-select-wrap">
-              <span className="gp-select-label">Symbol</span>
-              <select className="gp-select" value={focusSymbol} onChange={(event) => changeSymbol(event.target.value)}>
+            <label className="gp-grid-select-wrap">
+              <span className="gp-grid-select-label">Symbol</span>
+              <select className="gp-grid-select" value={focusSymbol} onChange={(event) => changeSymbol(event.target.value)}>
                 {INSTRUMENTS.map((item) => (
                   <option key={item.key} value={item.key}>{item.label} ({item.exchange})</option>
                 ))}
               </select>
             </label>
-            <label className="gp-select-wrap">
-              <span className="gp-select-label">Timeframe</span>
+            <label className="gp-grid-select-wrap">
+              <span className="gp-grid-select-label">Timeframe</span>
               <select
-                className="gp-select"
+                className="gp-grid-select"
                 value={focusTimeframe}
                 onChange={(event) => changeTimeframe(event.target.value as Timeframe)}
               >
@@ -272,7 +272,7 @@ export function ChartGrid({
         <span className="gp-grid-spacer" aria-hidden="true" />
         <button
           type="button"
-          className={`gp-toggle-btn ${sync ? "active" : ""}`}
+          className={`gp-grid-toggle-btn ${sync ? "active" : ""}`}
           onClick={changeSync}
           title="Toggle chart synchronization"
           aria-pressed={sync}

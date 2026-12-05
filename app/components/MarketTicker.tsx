@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ChartWatermark } from "./trading/ChartWatermark";
 
 interface TickerItem {
   name: string;
@@ -85,16 +86,19 @@ function TickerCard({ item }: { item: TickerItem }) {
         <span className="ticker-name">{item.name}</span>
         <span className="ticker-seg">{item.segment}</span>
       </div>
-      <svg
-        className={`ticker-spark ${item.up ? "up" : "down"}`}
-        width="52"
-        height="20"
-        viewBox="0 0 52 20"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path d={item.spark} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+      <div className="ticker-spark-wrap">
+        <svg
+          className={`ticker-spark ${item.up ? "up" : "down"}`}
+          width="52"
+          height="20"
+          viewBox="0 0 52 20"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d={item.spark} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <ChartWatermark size="micro" />
+      </div>
       <div className="ticker-values">
         <strong>{item.value}</strong>
         <span className={`market-change ${item.up ? "positive" : "negative"}`}>

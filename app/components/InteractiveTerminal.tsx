@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { Activity, Layers, SlidersHorizontal, TrendingUp } from "lucide-react";
+import { ChartWatermark } from "./trading/ChartWatermark";
 
 type SymbolKey = "NIFTY" | "BANKNIFTY" | "SENSEX" | "NIFTYIT" | "INDIAVIX";
 type Timeframe = "1m" | "5m" | "15m" | "1D";
@@ -582,6 +583,7 @@ const chartH = 230;
           })}
         </svg>
 
+        <ChartWatermark />
         <div className="term-price-pill" style={{ top: `${(lastY / chartH) * 100}%` }}>
           {instrument.price}
         </div>

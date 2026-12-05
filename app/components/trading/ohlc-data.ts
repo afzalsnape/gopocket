@@ -6,7 +6,7 @@
  * presented as real quotes. Use only for UI previews on this landing page.
  */
 
-export type Timeframe = "1m" | "3m" | "5m" | "15m" | "30m" | "1H" | "1D";
+export type Timeframe = "1m" | "3m" | "5m" | "15m" | "30m" | "1H" | "1D" | "1W" | "1M";
 
 export interface Candle {
   time: number; // unix seconds
@@ -74,6 +74,14 @@ export const INSTRUMENTS: InstrumentDef[] = [
   { key: "ICICIBANK", label: "ICICIBANK", exchange: "NSE", base: 1247.30, decimals: 2, volatility: 0.007 },
   { key: "TCS", label: "TCS", exchange: "NSE", base: 4112.60, decimals: 2, volatility: 0.005 },
   { key: "INFY", label: "INFY", exchange: "NSE", base: 1784.90, decimals: 2, volatility: 0.006 },
+  { key: "GOLD", label: "GOLD", exchange: "MCX", base: 72450, decimals: 2, volatility: 0.005 },
+  { key: "GOLDMINI", label: "GOLD MINI", exchange: "MCX", base: 72450, decimals: 2, volatility: 0.005 },
+  { key: "SILVER", label: "SILVER", exchange: "MCX", base: 87200, decimals: 2, volatility: 0.008 },
+  { key: "SILVERMINI", label: "SILVER MINI", exchange: "MCX", base: 87200, decimals: 2, volatility: 0.008 },
+  { key: "CRUDEOIL", label: "CRUDE OIL", exchange: "MCX", base: 6180, decimals: 2, volatility: 0.012 },
+  { key: "NATURALGAS", label: "NATURAL GAS", exchange: "MCX", base: 238, decimals: 2, volatility: 0.018 },
+  { key: "COPPER", label: "COPPER", exchange: "MCX", base: 824, decimals: 2, volatility: 0.009 },
+  { key: "ZINC", label: "ZINC", exchange: "MCX", base: 252, decimals: 2, volatility: 0.008 },
 ];
 
 export const TIMEFRAMES: { id: Timeframe; label: string; minutes: number }[] = [
@@ -84,6 +92,8 @@ export const TIMEFRAMES: { id: Timeframe; label: string; minutes: number }[] = [
   { id: "30m", label: "30m", minutes: 30 },
   { id: "1H", label: "1H", minutes: 60 },
   { id: "1D", label: "1D", minutes: 1440 },
+  { id: "1W", label: "1W", minutes: 10080 },
+  { id: "1M", label: "1M", minutes: 43200 },
 ];
 
 export const SEGMENTS: readonly string[] = ["NSE", "BSE", "MCX"];
@@ -158,6 +168,8 @@ function barCountFor(tf: Timeframe): number {
     case "30m": return 200;
     case "1H": return 200;
     case "1D": return 200;
+    case "1W": return 104;
+    case "1M": return 60;
   }
 }
 

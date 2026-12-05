@@ -3,6 +3,7 @@
 import { useMemo } from "react";
 import { Star, ChevronRight } from "lucide-react";
 import { generateCandles, formatPrice, type InstrumentDef } from "../trading/ohlc-data";
+import { ChartWatermark } from "../trading/ChartWatermark";
 
 interface MarketWatchlistItemProps {
   instrument: InstrumentDef;
@@ -63,6 +64,7 @@ export function MarketWatchlistItem({
           <svg className="gp-wl-spark" width="56" height="22" viewBox="0 0 56 22" fill="none" role="img" aria-label={`Mini chart for ${instrument.label}`}>
             <polyline points={points} stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
           </svg>
+          <ChartWatermark size="micro" />
         </div>
 
         <div className="gp-wl-price">

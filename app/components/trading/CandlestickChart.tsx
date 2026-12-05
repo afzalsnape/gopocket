@@ -17,6 +17,7 @@ import {
   PriceLineSource,
   type Time,
 } from "lightweight-charts";
+import { ChartWatermark } from "./ChartWatermark";
 import {
   generateCandles,
   ema,
@@ -29,6 +30,7 @@ import {
   type Candle,
   type InstrumentDef,
   type IndicatorOverlay,
+  type Timeframe,
   instrumentByKey,
 } from "./ohlc-data";
 
@@ -40,16 +42,20 @@ const CANDLE_DOWN = "#E05265";
 const PURPLE = "#7629B7";
 const GRID_COLOR = "#EEF2F7";
 const NO_SUBPANES: string[] = [];
+type ChartTheme = "light" | "dark";
 
 interface CandlestickChartProps {
   instrumentKey: string;
-  timeframe: string;
+  timeframe: Timeframe;
   overlays: IndicatorOverlay[];
+  theme?: ChartTheme;
   subPanes?: string[]; // "volume" | "study"
   selected?: boolean;
   isActive?: boolean;
   heightPx?: number;
   cursor?: string;
+  crosshairEnabled?: boolean;
+  disableResizeHandles?: boolean;
   syncTime?: number | null;
   onBarHover?: (candle: Candle | null) => void;
   onCrosshairTimeChange?: (time: number | null) => void;
@@ -63,35 +69,48 @@ interface CandlestickChartProps {
   className?: string;
 }
 
-function chartOptions(): DeepPartial<ChartOptions> {
+function chartOptions(
+  theme: ChartTheme,
+  crosshairEnabled: boolean,
+  disableResizeHandles: boolean,
+): DeepPartial<ChartOptions> {
+  const dark = theme === "dark";
   return {
     autoSize: true,
     layout: {
-      background: { type: ColorType.Solid, color: "#ffffff" },
-      textColor: "#475569",
+      background: { type: ColorType.Solid, color: dark ? "#11111F" : "#ffffff" },
+      textColor: dark ? "#A7A6B8" : "#475569",
       fontSize: 11,
       fontFamily: '"DM Sans", system-ui, -apple-system, sans-serif',
+      panes: { enableResize: !disableResizeHandles },
+      attributionLogo: false,
     },
-    grid: { vertLines: { visible: false }, horzLines: { visible: true, color: GRID_COLOR } },
+    grid: {
+      vertLines: { visible: false },
+      horzLines: { visible: true, color: dark ? "#29283A" : GRID_COLOR },
+    },
     crosshair: {
-      mode: CrosshairMode.Normal,
-      vertLine: { visible: true, color: PURPLE, width: 1, style: 2 },
-      horzLine: { visible: true, color: PURPLE, width: 1, style: 2 },
+      mode: crosshairEnabled ? CrosshairMode.Normal : CrosshairMode.Hidden,
+      vertLine: { visible: crosshairEnabled, color: dark ? "#A56AF2" : PURPLE, width: 1, style: 2 },
+      horzLine: { visible: crosshairEnabled, color: dark ? "#A56AF2" : PURPLE, width: 1, style: 2 },
     },
     rightPriceScale: {
       borderVisible: true,
+      borderColor: dark ? "#29283A" : undefined,
       scaleMargins: { top: 0.26, bottom: 0.14 },
       minimumWidth: 74,
     },
     leftPriceScale: { visible: false, scaleMargins: { top: 0.26, bottom: 0.14 } },
     timeScale: {
       borderVisible: true,
+      borderColor: dark ? "#29283A" : undefined,
       timeVisible: true,
       secondsVisible: false,
       rightOffset: 16,
       barSpacing: 10,
       minBarSpacing: 4,
     },
+    handleScale: { axisPressedMouseMove: !disableResizeHandles },
     handleScroll: { vertTouchDrag: false, horzTouchDrag: false },
     localization: { priceFormatter: (p: number) => formatPrice(p, 2) },
   };
@@ -101,11 +120,14 @@ export function CandlestickChart({
   instrumentKey,
   timeframe,
   overlays,
+  theme = "light",
   subPanes = NO_SUBPANES,
   selected = false,
   isActive = false,
   heightPx = 300,
   syncTime = null,
+  crosshairEnabled = true,
+  disableResizeHandles = false,
   onBarHover,
   onCrosshairTimeChange,
   onChartClick,
@@ -132,7 +154,7 @@ export function CandlestickChart({
 
   const instrument = instrumentByKey(instrumentKey);
   const candles = useMemo(
-    () => (instrument ? generateCandles(instrument, timeframe as any) : []),
+    () => (instrument ? generateCandles(instrument, timeframe) : []),
     [instrumentKey, timeframe]
   );
   const closes = useMemo(() => candles.map((c) => c.close), [candles]);
@@ -158,7 +180,7 @@ export function CandlestickChart({
     const container = containerRef.current;
     if (!container || chartRef.current) return;
 
-    const chart = createChart(container, chartOptions());
+    const chart = createChart(container, chartOptions(theme, crosshairEnabled, disableResizeHandles));
     chartRef.current = chart;
 
     const panes = chart.panes();
@@ -214,45 +236,49 @@ export function CandlestickChart({
       );
     }
 
-    crosshairHandlerRef.current = (param: MouseEventParams<Time>) => {
-      const tooltip = tooltipRef.current;
-      if (!tooltip) return;
-      if (param.time == null || !param.point) {
-        tooltip.style.opacity = "0";
-        onBarHover?.(null);
-        onCrosshairTimeChangeRef.current?.(null);
-        return;
-      }
-      const timeValue = param.time as unknown as number;
-      onCrosshairTimeChangeRef.current?.(timeValue);
-      let idx = -1;
-      for (let i = 0; i < candles.length; i++) {
-        if (candles[i].time <= timeValue) idx = i;
-        else break;
-      }
-      const bar = idx >= 0 ? candles[idx] : null;
-      onBarHover?.(bar ?? null);
-      if (!bar) {
-        tooltip.style.opacity = "0";
-        return;
-      }
-      const up = bar.close >= bar.open;
-      tooltip.innerHTML = `
-        <div class="gp-tt-title">${formatTime(bar.time)}</div>
-        <div class="gp-tt-row"><span class="gp-tt-label">O</span><b>${formatPrice(bar.open, dec)}</b></div>
-        <div class="gp-tt-row"><span class="gp-tt-label">H</span><b>${formatPrice(bar.high, dec)}</b></div>
-        <div class="gp-tt-row"><span class="gp-tt-label">L</span><b>${formatPrice(bar.low, dec)}</b></div>
-        <div class="gp-tt-row"><span class="gp-tt-label">C</span><b style="color:${up ? CANDLE_UP : CANDLE_DOWN}">${formatPrice(bar.close, dec)}</b></div>
-        <div class="gp-tt-row"><span class="gp-tt-label">V</span><b>${bar.volume.toLocaleString()}</b></div>
-      `;
-      const rect = container.getBoundingClientRect();
-      let x = Math.min(Math.max(param.point.x + 10, 8), rect.width - 132);
-      let y = Math.max(param.point.y - 130, 6);
-      tooltip.style.left = `${x}px`;
-      tooltip.style.top = `${y}px`;
-      tooltip.style.opacity = "1";
-    };
-    chart.subscribeCrosshairMove(crosshairHandlerRef.current);
+    if (crosshairEnabled) {
+      crosshairHandlerRef.current = (param: MouseEventParams<Time>) => {
+        const tooltip = tooltipRef.current;
+        if (!tooltip) return;
+        if (param.time == null || !param.point) {
+          tooltip.style.opacity = "0";
+          onBarHover?.(null);
+          onCrosshairTimeChangeRef.current?.(null);
+          return;
+        }
+        const timeValue = param.time as unknown as number;
+        onCrosshairTimeChangeRef.current?.(timeValue);
+        let idx = -1;
+        for (let i = 0; i < candles.length; i++) {
+          if (candles[i].time <= timeValue) idx = i;
+          else break;
+        }
+        const bar = idx >= 0 ? candles[idx] : null;
+        onBarHover?.(bar ?? null);
+        if (!bar) {
+          tooltip.style.opacity = "0";
+          return;
+        }
+        const up = bar.close >= bar.open;
+        tooltip.innerHTML = `
+          <div class="gp-tt-title">${formatTime(bar.time)}</div>
+          <div class="gp-tt-row"><span class="gp-tt-label">O</span><b>${formatPrice(bar.open, dec)}</b></div>
+          <div class="gp-tt-row"><span class="gp-tt-label">H</span><b>${formatPrice(bar.high, dec)}</b></div>
+          <div class="gp-tt-row"><span class="gp-tt-label">L</span><b>${formatPrice(bar.low, dec)}</b></div>
+          <div class="gp-tt-row"><span class="gp-tt-label">C</span><b style="color:${up ? CANDLE_UP : CANDLE_DOWN}">${formatPrice(bar.close, dec)}</b></div>
+          <div class="gp-tt-row"><span class="gp-tt-label">V</span><b>${bar.volume.toLocaleString()}</b></div>
+        `;
+        const rect = container.getBoundingClientRect();
+        const x = Math.min(Math.max(param.point.x + 10, 8), rect.width - 132);
+        const y = Math.max(param.point.y - 130, 6);
+        tooltip.style.left = `${x}px`;
+        tooltip.style.top = `${y}px`;
+        tooltip.style.opacity = "1";
+      };
+      chart.subscribeCrosshairMove(crosshairHandlerRef.current);
+    } else {
+      crosshairHandlerRef.current = null;
+    }
 
     const onContainerClick = (e: MouseEvent) => {
       const handleChartClick = onChartClickRef.current;
@@ -304,13 +330,13 @@ export function CandlestickChart({
       lineSeriesRefs.current.clear();
       paneRefs.current.clear();
     };
-  }, [instrumentKey, timeframe, subPanes]);
+  }, [instrumentKey, timeframe, subPanes, theme, crosshairEnabled, disableResizeHandles]);
 
   useEffect(() => {
     const chart = chartRef.current;
     const series = candleSeriesRef.current;
     if (!chart || !series) return;
-    if (syncTime == null) {
+    if (!crosshairEnabled || syncTime == null) {
       chart.clearCrosshairPosition();
       return;
     }
@@ -324,11 +350,12 @@ export function CandlestickChart({
     if (matchingCandle) {
       chart.setCrosshairPosition(matchingCandle.close, matchingCandle.time as Time, series);
     }
-  }, [syncTime, candles]);
+  }, [syncTime, candles, crosshairEnabled]);
 
   // ----- low-frequency demo price animation (not a market data feed) -----
   useEffect(() => {
     if (!isActive || !instrument) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const updateDemoCandle = () => {
       if (document.visibilityState !== "visible") return;
@@ -506,7 +533,7 @@ export function CandlestickChart({
 
   const formatTime = (t: number) => {
     const d = new Date(t * 1000);
-    if (timeframe === "1D") {
+    if (timeframe === "1D" || timeframe === "1W" || timeframe === "1M") {
       return d.toLocaleDateString([], { month: "short", day: "2-digit", year: "numeric" });
     }
     return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -524,17 +551,23 @@ export function CandlestickChart({
   }
 
   const containerStyle: React.CSSProperties = {
+    boxSizing: "border-box",
+    width: "100%",
+    minWidth: 0,
+    maxWidth: "100%",
     height: heightPx,
-    minHeight: 200,
+    minHeight: Math.min(200, heightPx),
     position: "relative",
     borderRadius: 10,
     overflow: "hidden",
-    border: selected ? `2px solid ${PURPLE}` : "1px solid #E4E7EC",
+    border: selected
+      ? `2px solid ${PURPLE}`
+      : `1px solid ${theme === "dark" ? "#29283A" : "#E4E7EC"}`,
     boxShadow: selected
       ? `0 0 0 4px rgba(118, 41, 183, 0.18), 0 18px 36px rgba(0,0,0,0.07)`
-      : "0 1px 3px rgba(0,0,0,0.05)",
+      : theme === "dark" ? "0 8px 26px rgba(0,0,0,0.22)" : "0 1px 3px rgba(0,0,0,0.05)",
     transition: "border-color 0.2s ease, box-shadow 0.2s ease",
-    background: "#ffffff",
+    background: theme === "dark" ? "#11111F" : "#ffffff",
     cursor: cursor ?? "crosshair",
   };
 
@@ -543,6 +576,7 @@ export function CandlestickChart({
       <div ref={tooltipRef} className="gp-tooltip" aria-hidden="true" />
       <div className="gp-chart-overlay" aria-hidden="true">
         {children}
+        <ChartWatermark />
       </div>
     </div>
   );
