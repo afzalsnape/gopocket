@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import "./styles/terminal-studio.css";
 import "./globals.css";
+import "./styles/cryptox.css";
 
 export const metadata: Metadata = {
-  title: "GoPocket | Open Demat Account & Trading Workspace",
+  title: "GoPocket | Trading Terminal & Market Workspace",
   description:
-    "Explore GoPocket — trade stocks, F&O, mutual funds, commodities and IPOs in one focused workspace. SEBI-registered broker (NSE, BSE, MCX).",
+    "Explore GoPocket Terminal — multi-layout candlestick charts, unified watchlists and market analysis across NSE, BSE and MCX. SEBI-registered broker.",
   metadataBase: new URL("https://www.gopocket.in"),
   icons: {
     icon: "/favicon.png",

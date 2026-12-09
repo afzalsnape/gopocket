@@ -25,37 +25,37 @@ interface CommandOverlayProps {
 const COMMAND_ITEMS = [
   {
     id: "terminal",
-    label: "Interactive Terminal Stage",
+    label: "Interactive Terminal Preview",
     hint: "Hero workspace preview",
-    href: "#terminal-stage",
+    href: "#platform",
     icon: ChartCandlestick
   },
   {
     id: "workspace",
-    label: "Workspace Layer Matrix",
-    hint: "Charts, watchlists & indicators",
+    label: "Product Modules",
+    hint: "Charts, watchlists, analysis & command",
     href: "#workspace",
     icon: Layers
   },
   {
     id: "segments",
-    label: "Market Segments Switchboard",
-    hint: "Equity, F&O, MCX & Mutual Funds",
+    label: "Market Segments",
+    hint: "Equity, F&O and MCX Commodities",
     href: "#segments",
     icon: BarChart3
   },
   {
-    id: "about",
-    label: "Company & SEBI Credentials",
+    id: "company",
+    label: "Institutional Foundation",
     hint: "GoPocket Invest Tech Pvt. Ltd.",
-    href: "#about",
+    href: "#company",
     icon: Building2
   },
   {
-    id: "onboarding",
-    label: "3-Step Onboarding Rail",
-    hint: "How to get started",
-    href: "#onboarding",
+    id: "get-started",
+    label: "How to Get Started",
+    hint: "Three-step onboarding flow",
+    href: "#get-started",
     icon: Compass
   },
   {

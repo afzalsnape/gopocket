@@ -37,10 +37,10 @@ import {
 const PANE_VOLUME = "volume";
 const PANE_STUDY = "study";
 
-const CANDLE_UP = "#16A36A";
-const CANDLE_DOWN = "#E05265";
-const PURPLE = "#7629B7";
-const GRID_COLOR = "#EEF2F7";
+const CANDLE_UP = "#22C55E";
+const CANDLE_DOWN = "#FF5A36";
+const PURPLE = "#FF6A2B";
+const GRID_COLOR = "#1E1E24";
 const NO_SUBPANES: string[] = [];
 type ChartTheme = "light" | "dark";
 
@@ -56,6 +56,7 @@ interface CandlestickChartProps {
   cursor?: string;
   crosshairEnabled?: boolean;
   disableResizeHandles?: boolean;
+  readOnly?: boolean;
   syncTime?: number | null;
   onBarHover?: (candle: Candle | null) => void;
   onCrosshairTimeChange?: (time: number | null) => void;
@@ -73,26 +74,27 @@ function chartOptions(
   theme: ChartTheme,
   crosshairEnabled: boolean,
   disableResizeHandles: boolean,
+  readOnly: boolean,
 ): DeepPartial<ChartOptions> {
   const dark = theme === "dark";
   return {
     autoSize: true,
     layout: {
-      background: { type: ColorType.Solid, color: dark ? "#11111F" : "#ffffff" },
-      textColor: dark ? "#A7A6B8" : "#475569",
+      background: { type: ColorType.Solid, color: dark ? "#09090B" : "#111115" },
+      textColor: dark ? "#A1A1AA" : "#A1A1AA",
       fontSize: 11,
-      fontFamily: '"DM Sans", system-ui, -apple-system, sans-serif',
+      fontFamily: '"IBM Plex Mono", "Inter", system-ui, sans-serif',
       panes: { enableResize: !disableResizeHandles },
       attributionLogo: false,
     },
     grid: {
       vertLines: { visible: false },
-      horzLines: { visible: true, color: dark ? "#29283A" : GRID_COLOR },
+      horzLines: { visible: true, color: dark ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.06)" },
     },
     crosshair: {
       mode: crosshairEnabled ? CrosshairMode.Normal : CrosshairMode.Hidden,
-      vertLine: { visible: crosshairEnabled, color: dark ? "#A56AF2" : PURPLE, width: 1, style: 2 },
-      horzLine: { visible: crosshairEnabled, color: dark ? "#A56AF2" : PURPLE, width: 1, style: 2 },
+      vertLine: { visible: crosshairEnabled, color: "#FF6A2B", width: 1, style: 2 },
+      horzLine: { visible: crosshairEnabled, color: "#FF6A2B", width: 1, style: 2 },
     },
     rightPriceScale: {
       borderVisible: true,
@@ -110,8 +112,8 @@ function chartOptions(
       barSpacing: 10,
       minBarSpacing: 4,
     },
-    handleScale: { axisPressedMouseMove: !disableResizeHandles },
-    handleScroll: { vertTouchDrag: false, horzTouchDrag: false },
+    handleScale: readOnly ? false : { axisPressedMouseMove: !disableResizeHandles },
+    handleScroll: readOnly ? false : { vertTouchDrag: false, horzTouchDrag: false },
     localization: { priceFormatter: (p: number) => formatPrice(p, 2) },
   };
 }
@@ -120,7 +122,7 @@ export function CandlestickChart({
   instrumentKey,
   timeframe,
   overlays,
-  theme = "light",
+  theme = "dark",
   subPanes = NO_SUBPANES,
   selected = false,
   isActive = false,
@@ -128,6 +130,7 @@ export function CandlestickChart({
   syncTime = null,
   crosshairEnabled = true,
   disableResizeHandles = false,
+  readOnly = false,
   onBarHover,
   onCrosshairTimeChange,
   onChartClick,
@@ -180,7 +183,10 @@ export function CandlestickChart({
     const container = containerRef.current;
     if (!container || chartRef.current) return;
 
-    const chart = createChart(container, chartOptions(theme, crosshairEnabled, disableResizeHandles));
+    const chart = createChart(
+      container,
+      chartOptions(theme, crosshairEnabled, disableResizeHandles, readOnly)
+    );
     chartRef.current = chart;
 
     const panes = chart.panes();
@@ -330,7 +336,7 @@ export function CandlestickChart({
       lineSeriesRefs.current.clear();
       paneRefs.current.clear();
     };
-  }, [instrumentKey, timeframe, subPanes, theme, crosshairEnabled, disableResizeHandles]);
+  }, [instrumentKey, timeframe, subPanes, theme, crosshairEnabled, disableResizeHandles, readOnly]);
 
   useEffect(() => {
     const chart = chartRef.current;

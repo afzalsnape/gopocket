@@ -5,19 +5,24 @@ import {
   ArrowRight,
   ArrowUpRight,
   BarChart3,
-  Briefcase,
   Check,
-  ChevronDown,
   Command,
+  Database,
+  Globe,
+  Layers,
+  Lock,
+  Mail,
+  MapPin,
   Menu,
+  Minus,
   MousePointer2,
+  Plus,
   ShieldCheck,
-  Sparkles,
   X
 } from "lucide-react";
 import { CommandOverlay } from "./components/CommandOverlay";
 import { GoPocketLogo } from "./components/GoPocketLogo";
-import { InteractiveTerminal, type TerminalPreset } from "./components/InteractiveTerminal";
+import { InteractiveTerminal } from "./components/InteractiveTerminal";
 import { MarketTicker } from "./components/MarketTicker";
 import { Reveal } from "./components/Reveal";
 import { SegmentSwitchboard } from "./components/SegmentSwitchboard";
@@ -25,82 +30,139 @@ import { WorkspaceMatrix } from "./components/WorkspaceMatrix";
 
 const TERMINAL_URL = "https://zap.gopocket.in/login";
 
-const PRESETS: { id: TerminalPreset; label: string; meta: string }[] = [
-  { id: "workspace", label: "Workspace Layout", meta: "Multi-panel fit" },
-  { id: "scalper", label: "Scalper Focus", meta: "BANKNIFTY 1m" },
-  { id: "watchlist", label: "BSE & Index Watch", meta: "SENSEX 15m" }
+const NAV_ITEMS = [
+  { id: "home", label: "Home", href: "#home" },
+  { id: "workspace", label: "Workspace", href: "#workspace" },
+  { id: "segments", label: "Segments", href: "#segments" },
+  { id: "company", label: "Company", href: "#company" },
+  { id: "get-started", label: "Get Started", href: "#get-started" },
+  { id: "faq", label: "FAQ", href: "#faq" }
 ];
 
-const STEPS = [
+const HERO_CHIPS = [
+  { label: "NSE · 90221", side: "left-top", icon: Globe },
+  { label: "BSE · 6745", side: "left-bottom", icon: Layers },
+  { label: "MCX · 46365", side: "right-top", icon: BarChart3 },
+  { label: "CDSL · DP", side: "right-bottom", icon: Database }
+];
+
+const CREDENTIALS = [
+  { label: "Legal Entity", value: "GoPocket Invest Tech Private Limited" },
+  { label: "Formerly Known As", value: "SKY Commodities India Private Limited" },
+  { label: "SEBI Registration No.", value: "INZ000049235" },
+  { label: "NSE Member Code", value: "90221" },
+  { label: "BSE Clearing Code", value: "6745" },
+  { label: "MCX Membership No.", value: "46365" },
+  { label: "CDSL DP SEBI Reg. No.", value: "INDP5882021" },
+  { label: "AMFI ARN", value: "136818" }
+];
+
+const ONBOARDING_STEPS = [
   {
     index: "01",
     icon: MousePointer2,
     title: "Open GoPocket Terminal",
-    text: "Select Launch Terminal or press Cmd/Ctrl+K to jump straight to the zap.gopocket.in portal.",
-    detail: "Instant redirect to your official GoPocket terminal login."
+    summary:
+      "Select Launch Terminal or Login from any section on this page to proceed directly to zap.gopocket.in.",
+    previewTag: "PORTAL ROUTING · ZAP.GOPOCKET.IN",
+    previewTitle: "Direct web terminal handoff",
+    previewRows: [
+      { k: "Destination", v: "https://zap.gopocket.in/login" },
+      { k: "Supported Segments", v: "NSE · BSE · MCX" },
+      { k: "Session Type", v: "Dedicated Trading Workspace" }
+    ]
   },
   {
     index: "02",
     icon: ShieldCheck,
     title: "Authenticate securely",
-    text: "Sign in using your existing GoPocket credentials and security verification.",
-    detail: "Protected by GoPocket's existing authentication flow."
+    summary:
+      "Sign in using your registered GoPocket client credentials and standard two-factor verification.",
+    previewTag: "ACCESS VERIFICATION",
+    previewTitle: "Existing GoPocket authentication",
+    previewRows: [
+      { k: "Credentials", v: "Client ID & Password / PIN" },
+      { k: "2FA Protection", v: "OTP / App Verification" },
+      { k: "Depository Link", v: "CDSL Demat Integrated" }
+    ]
   },
   {
     index: "03",
     icon: BarChart3,
     title: "Launch your workspace",
-    text: "Switch between NSE, BSE and MCX watchlists, multi-panel charts and indicators.",
-    detail: "Unified workspace across equities, F&O and commodities."
+    summary:
+      "Open multi-layout candlestick charts, customize your NSE/BSE/MCX watchlists and apply technical studies.",
+    previewTag: "WORKSPACE READY",
+    previewTitle: "Multi-layout chart & watchlist desk",
+    previewRows: [
+      { k: "Chart Grids", v: "1x, 2x & 4x Synchronized Views" },
+      { k: "Indicators", v: "EMA · VWAP · RSI · MACD" },
+      { k: "Drawing Suite", v: "Trendlines · Fibonacci · Ranges" }
+    ]
   }
-];
-
-const CREDENTIALS = [
-  { label: "SEBI Registration", value: "INZ000049235" },
-  { label: "NSE Member Code", value: "90221" },
-  { label: "Exchange Memberships", value: "NSE · BSE · MCX" },
-  { label: "Depository Partner", value: "CDSL" },
-  { label: "Registered Office", value: "Coimbatore, India" }
 ];
 
 const FAQS = [
   {
     q: "What is GoPocket?",
-    a: "GoPocket is a trading and investment platform operated by GoPocket Invest Tech Private Limited, offering market watchlists, multi-panel charts, indicators and trading tools across NSE, BSE and MCX."
+    a: "GoPocket is an online stock trading and investment platform operated by GoPocket Invest Tech Private Limited (formerly SKY Commodities India Private Limited), offering web and mobile trading workspaces across stocks, F&O, mutual funds, IPOs and commodities on NSE, BSE and MCX."
   },
   {
-    q: "How do I access the GoPocket Terminal?",
-    a: "Click any Launch Terminal or Login button on this page (or use the Quick Menu overlay via Ctrl/Cmd+K) to open zap.gopocket.in/login."
+    q: "How do I access the terminal?",
+    a: "Select any Launch Terminal, Launch GoPocket or Login link on this page. You will be routed directly to the official GoPocket Terminal login portal at zap.gopocket.in/login."
   },
   {
     q: "Which exchanges and services are supported?",
-    a: "GoPocket Invest Tech Private Limited (formerly SKY Commodities India Private Limited) is a SEBI-registered broker (INZ000049235) and member of NSE (90221), BSE and MCX, with depository services via CDSL."
+    a: "GoPocket Invest Tech Private Limited is a SEBI-registered broker (INZ000049235) and member of NSE (Member Code 90221), BSE (Clearing Code 6745) and MCX (Membership No. 46365), with CDSL depository services (SEBI Reg. No. INDP5882021)."
   },
   {
-    q: "Are the charts and market quotes shown here live?",
-    a: "No. Every index number, candlestick series and ticker preview on this landing page is an illustrative example. Sign in to GoPocket Terminal for live market quotes."
+    q: "Are market quotes and charts live?",
+    a: "No. All index prices, watchlists, order books, option chains and candlestick charts displayed on this landing page are illustrative DEMO data only. Log in to GoPocket Terminal for live market quotes."
+  },
+  {
+    q: "How do I authenticate?",
+    a: "Authentication takes place inside the separate GoPocket Terminal portal at zap.gopocket.in/login using your registered client ID and verification flow. This public website does not store or intercept credentials."
+  },
+  {
+    q: "What tools are available?",
+    a: "The GoPocket workspace includes multi-layout candlestick chart grids (1x, 2x, 4x), unified NSE/BSE/MCX watchlists, technical indicators (EMA, SMA, VWAP, RSI, MACD, Bollinger Bands, Supertrend), drawing tools, saved workspace presets and segment dashboards."
   }
 ];
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
-  const [preset, setPreset] = useState<TerminalPreset>("workspace");
+  const [activeNav, setActiveNav] = useState("home");
   const [activeStep, setActiveStep] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [cardTilt, setCardTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50 });
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setCommandOpen((open) => !open);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   useEffect(() => {
     let rafId = 0;
     const onScroll = () => {
       if (rafId) return;
       rafId = window.requestAnimationFrame(() => {
-        const y = window.scrollY;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        setScrolled(y > 24);
-        setScrollProgress(max > 0 ? Math.min(100, (y / max) * 100) : 0);
+        setScrolled(window.scrollY > 20);
+        const ids = ["home", "workspace", "segments", "company", "get-started", "faq"];
+        const offset = window.scrollY + 180;
+        for (let i = ids.length - 1; i >= 0; i--) {
+          const el = document.getElementById(ids[i]);
+          if (el && el.offsetTop <= offset) {
+            setActiveNav(ids[i]);
+            break;
+          }
+        }
         rafId = 0;
       });
     };
@@ -112,68 +174,59 @@ export default function Home() {
     };
   }, []);
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setCommandOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
-  const handleCredMouseMove = useCallback((e: MouseEvent<HTMLDivElement>) => {
+  const handleCardGlow = useCallback((e: MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    setCardTilt({
-      rx: (0.5 - py) * 9,
-      ry: (px - 0.5) * 10,
-      gx: px * 100,
-      gy: py * 100
-    });
-  }, []);
-
-  const resetCredTilt = useCallback(() => {
-    setCardTilt({ rx: 0, ry: 0, gx: 50, gy: 50 });
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
+  const currentStep = ONBOARDING_STEPS[activeStep] ?? ONBOARDING_STEPS[0];
 
   return (
-    <main>
-      {/* Top Scroll Progress Bar */}
-      <div
-        className="scroll-progress"
-        style={{ transform: `scaleX(${scrollProgress / 100})` }}
-        aria-hidden="true"
-      />
-
-      {/* Translucent Command Palette Overlay */}
+    <main className="cryptox-shell">
       <CommandOverlay
         open={commandOpen}
         onClose={() => setCommandOpen(false)}
         terminalUrl={TERMINAL_URL}
       />
 
-      {/* Obsidian-to-Glass Top Masthead */}
+      {/* Ambient Page Edge Glows */}
+      <div className="ambient-glow ambient-glow-hero" aria-hidden="true" />
+      <div className="ambient-glow ambient-glow-features" aria-hidden="true" />
+
+      {/* SECTION 1 — NAVBAR */}
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
         <div className="nav-wrap">
           <a className="brand" href="#home" aria-label="GoPocket home">
             <GoPocketLogo variant="dark" className="brand-logo" />
           </a>
 
-          <nav className={menuOpen ? "main-nav open" : "main-nav"}>
-            <a href="#workspace" onClick={closeMenu}>Workspace</a>
-            <a href="#segments" onClick={closeMenu}>Segments</a>
-            <a href="#about" onClick={closeMenu}>Company</a>
-            <a href="#onboarding" onClick={closeMenu}>Get Started</a>
-            <a href="#faq" onClick={closeMenu}>FAQ</a>
+          <nav className={menuOpen ? "main-nav open" : "main-nav"} aria-label="Primary navigation">
+            <div className="nav-pill-bar">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  className={activeNav === item.id ? "active" : ""}
+                  onClick={() => {
+                    setActiveNav(item.id);
+                    closeMenu();
+                  }}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
             <div className="mobile-nav-actions">
-              <a className="button button-outline-dark" href={TERMINAL_URL}>Login</a>
-              <a className="button button-primary" href={TERMINAL_URL}>
-                Launch Terminal <ArrowUpRight size={15} />
+              <a className="btn-dark-pill" href={TERMINAL_URL}>
+                Login
+              </a>
+              <a className="btn-orange" href={TERMINAL_URL}>
+                <span>Launch Terminal</span>
+                <span className="btn-arrow-box" aria-hidden="true">
+                  <ArrowRight size={13} />
+                </span>
               </a>
             </div>
           </nav>
@@ -181,261 +234,306 @@ export default function Home() {
           <div className="nav-actions">
             <button
               type="button"
-              className="cmd-trigger-btn"
+              className="quick-menu-trigger"
               onClick={() => setCommandOpen(true)}
-              title="Open Quick Navigation Overlay (Ctrl+K)"
+              aria-label="Open quick navigation"
             >
               <Command size={13} />
               <span>Quick Menu</span>
               <kbd>⌘K</kbd>
             </button>
-            <a className="login-link" href={TERMINAL_URL}>Login</a>
-            <a className="button button-primary nav-cta shimmer-btn" href={TERMINAL_URL}>
-              Launch Terminal <ArrowUpRight size={15} />
+            <a className="login-link" href={TERMINAL_URL}>
+              Login
+            </a>
+            <a className="btn-dark-pill nav-cta" href={TERMINAL_URL}>
+              Launch Terminal
             </a>
           </div>
 
           <button
+            type="button"
             className="mobile-menu-button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(!menuOpen)}
           >
-            {menuOpen ? <X /> : <Menu />}
+            {menuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
         </div>
       </header>
 
-      {/* Asymmetric Obsidian Layered-Overlay Hero */}
-      <section className="hero-obsidian" id="home">
-        <div className="hero-bg-mesh" aria-hidden="true">
-          <div className="hero-grid-lines" />
-          <div className="hero-glow-violet" />
-          <div className="hero-glow-gold" />
+      {/* SECTION 2 & 3 — HERO WITH ROTATING EMBER SWIRL, FLOATING CHIPS & 3-CARD TERMINAL */}
+      <section className="hero-section" id="home">
+        <div className="hero-swirl-stage" aria-hidden="true">
+          <div className="hero-swirl-ring ring-a" />
+          <div className="hero-swirl-ring ring-b" />
+          <svg className="hero-swirl-arcs" viewBox="0 0 800 500" fill="none">
+            <circle cx="400" cy="250" r="195" stroke="url(#swirlArc1)" strokeWidth="1.5" strokeDasharray="240 160" />
+            <circle cx="400" cy="250" r="245" stroke="url(#swirlArc2)" strokeWidth="1.2" strokeDasharray="190 210" />
+            <circle cx="400" cy="250" r="295" stroke="url(#swirlArc1)" strokeWidth="1" strokeDasharray="140 240" />
+            <defs>
+              <linearGradient id="swirlArc1" x1="0" y1="0" x2="800" y2="500">
+                <stop offset="0%" stopColor="#FF6A2B" stopOpacity="0.65" />
+                <stop offset="50%" stopColor="#FF4500" stopOpacity="0.1" />
+                <stop offset="100%" stopColor="#FF6A2B" stopOpacity="0.55" />
+              </linearGradient>
+              <linearGradient id="swirlArc2" x1="800" y1="0" x2="0" y2="500">
+                <stop offset="0%" stopColor="#FF944D" stopOpacity="0.5" />
+                <stop offset="100%" stopColor="#7A2200" stopOpacity="0.08" />
+              </linearGradient>
+            </defs>
+          </svg>
         </div>
 
-        <div className="section-shell hero-split">
-          {/* Left Asymmetric Editorial & Interactive Preset Rail */}
-          <div className="hero-rail">
-            <button
-              type="button"
-              className="hero-status-pill hero-enter hero-enter-1"
-              onClick={() => setCommandOpen(true)}
-            >
-              <span className="status-dot" />
-              <span>GOPOCKET TERMINAL · ZAP.GOPOCKET.IN</span>
-              <span className="status-kbd">⌘K</span>
-            </button>
-
-            <h1 className="hero-headline">
-              <span className="line-mask">
-                <span className="line-reveal line-1">Precision Markets.</span>
-              </span>
-              <span className="line-mask">
-                <span className="line-reveal line-2 accent-gradient">Layered Depth.</span>
-              </span>
-              <span className="line-mask">
-                <span className="line-reveal line-3">One Trading Desk.</span>
-              </span>
-            </h1>
-
-            <p className="hero-copy-text hero-enter hero-enter-2">
-              A purpose-built trading terminal for Indian markets. Combine watchlists,
-              multi-panel candlesticks and essential indicators across NSE, BSE and MCX.
-            </p>
-
-            {/* Interactive Workspace Preset Switcher */}
-            <div className="preset-switcher hero-enter hero-enter-3">
-              <span className="preset-label">PREVIEW WORKSPACE PRESET</span>
-              <div className="preset-buttons" role="group" aria-label="Terminal presets">
-                {PRESETS.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    className={`preset-btn ${preset === p.id ? "active" : ""}`}
-                    onClick={() => setPreset(p.id)}
-                  >
-                    <strong>{p.label}</strong>
-                    <small>{p.meta}</small>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="hero-cta-row hero-enter hero-enter-4">
-              <a className="button button-primary button-large shimmer-btn" href={TERMINAL_URL}>
-                Launch GoPocket <ArrowUpRight size={17} />
-              </a>
-              <a className="button button-ghost-dark button-large" href="#workspace">
-                Explore Modules <ArrowRight size={16} />
-              </a>
-            </div>
-
-            <div className="hero-meta-strip hero-enter hero-enter-4">
-              <span>
-                <Check size={13} /> SEBI Reg. INZ000049235
-              </span>
-              <span>·</span>
-              <span>NSE · BSE · MCX · CDSL</span>
-            </div>
-          </div>
-
-          {/* Right Overlapping Z-Depth Terminal Stage */}
-          <div className="hero-stage-col hero-enter hero-enter-terminal" id="terminal-stage">
-            <div className="terminal-backdrop-card" aria-hidden="true">
-              <div className="tbc-line" />
-              <div className="tbc-line short" />
-            </div>
-            <InteractiveTerminal preset={preset} />
-          </div>
-        </div>
-      </section>
-
-      {/* Live-Motion Market Snapshot Marquee */}
-      <MarketTicker />
-
-      {/* Unique Layout Function 1: Layered Workspace Matrix with Slide-Over Real Terminal Overlay */}
-      <WorkspaceMatrix terminalUrl={TERMINAL_URL} />
-
-      {/* Unique Layout Function 2: Morphing Multi-Asset Segment Switchboard */}
-      <SegmentSwitchboard terminalUrl={TERMINAL_URL} />
-
-      {/* Unique Layout Function 3: Holographic Company & Regulatory Blueprint */}
-      <section className="section about-blueprint" id="about">
-        <div className="section-shell blueprint-grid">
-          <Reveal direction="left">
-            <div
-              className="holo-credential-card"
-              onMouseMove={handleCredMouseMove}
-              onMouseLeave={resetCredTilt}
-              style={{
-                transform: `perspective(1100px) rotateX(${cardTilt.rx.toFixed(2)}deg) rotateY(${cardTilt.ry.toFixed(2)}deg)`
-              }}
-            >
-              <div
-                className="holo-sheen"
-                style={{
-                  background: `radial-gradient(380px circle at ${cardTilt.gx}% ${cardTilt.gy}%, rgba(236, 156, 57, 0.24), rgba(117, 62, 215, 0.16) 40%, transparent 70%)`
-                }}
-              />
-              <div className="holo-top">
-                <GoPocketLogo variant="dark" className="holo-logo" />
-                <span className="holo-chip">SEBI REGISTERED</span>
-              </div>
-              <div className="holo-entity">
-                <small>CORPORATE ENTITY</small>
-                <h3>GoPocket Invest Tech Private Limited</h3>
-                <p>Formerly SKY Commodities India Private Limited</p>
-              </div>
-              <div className="holo-badges">
-                <span>NSE · 90221</span>
-                <span>BSE</span>
-                <span>MCX</span>
-                <span>CDSL</span>
-              </div>
-              <div className="holo-footer">
-                <span>Coimbatore, India</span>
-                <span>INZ000049235</span>
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal direction="right" delay={100} className="blueprint-copy">
-            <span className="eyebrow-chip dark">
-              <Sparkles size={12} /> INSTITUTIONAL FOUNDATION
-            </span>
-            <h2>
-              Built on regulated <span>market infrastructure.</span>
-            </h2>
-            <p className="blueprint-lead">
-              GoPocket Invest Tech Private Limited combines multi-exchange membership
-              across NSE, BSE and MCX with CDSL depository services in a streamlined
-              digital terminal.
-            </p>
-
-            <div className="credential-table">
-              {CREDENTIALS.map((row) => (
-                <div className="cred-row" key={row.label}>
-                  <span>{row.label}</span>
-                  <strong>{row.value}</strong>
-                </div>
-              ))}
-            </div>
-
-            <p className="risk-note">
-              Investments in securities market are subject to market risks; read all
-              related documents carefully before investing.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Unique Layout Function 4: Interactive 3-Step Onboarding Rail */}
-      <section className="section onboarding-section" id="onboarding">
-        <div className="section-shell">
-          <Reveal direction="up" className="onboarding-head">
-            <span className="eyebrow-chip">QUICK START</span>
-            <h2>
-              From landing page to <span>live terminal in three steps.</span>
-            </h2>
-          </Reveal>
-
-          <div className="onboarding-rail">
-            {STEPS.map((step, idx) => {
-              const Icon = step.icon;
-              const isSelected = activeStep === idx;
+        <div className="section-shell hero-container">
+          {/* Floating Glass Pill Chips Flanking Headline */}
+          <div className="hero-chips-layer" aria-hidden="true">
+            {HERO_CHIPS.map((chip) => {
+              const Icon = chip.icon;
               return (
-                <button
-                  key={step.index}
-                  type="button"
-                  className={`onboard-node ${isSelected ? "active" : ""}`}
-                  onClick={() => setActiveStep(idx)}
-                  onMouseEnter={() => setActiveStep(idx)}
-                >
-                  <div className="onboard-top">
-                    <span className="onboard-num">{step.index}</span>
-                    <span className="onboard-icon">
-                      <Icon size={20} />
-                    </span>
-                  </div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                  <span className="onboard-detail">{step.detail}</span>
-                </button>
+                <div key={chip.label} className={`hero-float-chip chip-${chip.side}`}>
+                  <span className="hfc-icon">
+                    <Icon size={13} />
+                  </span>
+                  <span>{chip.label}</span>
+                </div>
               );
             })}
           </div>
+
+          <div className="hero-centered-copy">
+            <div className="hero-entity-kicker">
+              GOPOCKET INVEST TECH PRIVATE LIMITED · SEBI REG. INZ000049235 · ZAP.GOPOCKET.IN
+            </div>
+            <h1 className="hero-h1">
+              Precision markets,
+              <br />
+              built without noise.
+            </h1>
+            <p className="hero-subtitle">
+              A structured workspace for Indian equities, F&amp;O and MCX commodities. Combine
+              multi-layout candlestick charts, unified watchlists and technical studies in a
+              single high-clarity interface.
+            </p>
+            <div className="hero-cta-row">
+              <a className="btn-orange btn-lg" href={TERMINAL_URL}>
+                <span>Launch GoPocket</span>
+                <span className="btn-arrow-box" aria-hidden="true">
+                  <ArrowRight size={14} />
+                </span>
+              </a>
+              <a className="btn-dark-pill btn-lg" href="#workspace">
+                Explore Platform
+              </a>
+            </div>
+          </div>
+
+          {/* 3-Card Hero Dashboard Preview */}
+          <InteractiveTerminal />
         </div>
       </section>
 
-      {/* Smooth Height-Animated FAQ */}
-      <section className="section faq-section-dark" id="faq">
-        <div className="section-shell faq-split">
-          <Reveal direction="left" className="faq-left">
-            <span className="eyebrow-chip">CLARITY FIRST</span>
+      {/* SECTION 4 — TRUST & MARKET SNAPSHOT MARQUEE */}
+      <MarketTicker />
+
+      {/* SECTION 5, 6, 7 — FEATURES HEADING + BENTO PRODUCT MODULES */}
+      <WorkspaceMatrix terminalUrl={TERMINAL_URL} />
+
+      {/* MARKET SEGMENTS (Dark Glass Restyle) */}
+      <SegmentSwitchboard terminalUrl={TERMINAL_URL} />
+
+      {/* INSTITUTIONAL FOUNDATION */}
+      <section className="section company-section" id="company">
+        <div className="section-shell">
+          <Reveal direction="up" className="section-centered-head">
+            <span className="eyebrow-tag">03 / INSTITUTIONAL FOUNDATION</span>
             <h2>
-              Questions &amp; <span>platform details.</span>
+              Regulated infrastructure
+              <br />
+              beneath every order.
             </h2>
-            <p>Everything you need to know before launching GoPocket Terminal.</p>
-            <a className="button button-primary shimmer-btn" href={TERMINAL_URL}>
-              Open Terminal Login <ArrowUpRight size={16} />
-            </a>
+            <p>
+              GoPocket Invest Tech Private Limited (formerly SKY Commodities India Private
+              Limited) is a SEBI-registered stock broker and depository participant connecting
+              investors and active traders to India&apos;s primary exchanges.
+            </p>
           </Reveal>
 
-          <Reveal direction="right" delay={90} className="faq-stack">
+          <div className="company-bento-grid">
+            <Reveal direction="left">
+              <article className="glass-card company-info-card" onMouseMove={handleCardGlow}>
+                <span className="bento-num-tag">REGISTERED ENTITY &amp; CONTACT</span>
+                <h3>GoPocket Invest Tech Private Limited</h3>
+                <p className="cic-sub">Formerly SKY Commodities India Private Limited</p>
+
+                <div className="cic-rows">
+                  <div className="cic-item">
+                    <span className="cic-icon">
+                      <MapPin size={15} />
+                    </span>
+                    <div>
+                      <strong>Registered Office</strong>
+                      <span>
+                        40-49, IG Towers, Devangapet 3rd Street, Flower Market, Coimbatore –
+                        641 001, Tamil Nadu, India
+                      </span>
+                    </div>
+                  </div>
+                  <div className="cic-item">
+                    <span className="cic-icon">
+                      <Mail size={15} />
+                    </span>
+                    <div>
+                      <strong>Dedicated Support &amp; Compliance</strong>
+                      <span>
+                        hello@gopocket.in · compliance@gopocket.in · dp@gopocket.in
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+
+            <Reveal direction="right" delay={80}>
+              <article className="glass-card company-ledger-card" onMouseMove={handleCardGlow}>
+                <div className="clc-head">
+                  <span>EXCHANGE &amp; REGULATORY REGISTRY</span>
+                  <span className="clc-verified">
+                    <Check size={12} /> VERIFIED DISCLOSURES
+                  </span>
+                </div>
+
+                <div className="clc-rows">
+                  {CREDENTIALS.map((row) => (
+                    <div className="clc-row" key={row.label}>
+                      <span>{row.label}</span>
+                      <strong>{row.value}</strong>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="clc-foot">
+                  Investments in securities market are subject to market risks; read all
+                  related documents carefully before investing.
+                </div>
+              </article>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* HOW TO GET STARTED */}
+      <section className="section onboarding-section" id="get-started">
+        <div className="section-shell">
+          <Reveal direction="up" className="section-centered-head">
+            <span className="eyebrow-tag">04 / HOW TO GET STARTED</span>
+            <h2>
+              From landing page to
+              <br />
+              active workspace in three steps.
+            </h2>
+            <p>
+              Select a step to inspect how GoPocket transitions you securely into your
+              trading terminal.
+            </p>
+          </Reveal>
+
+          <div className="onboarding-bento">
+            <Reveal direction="left" className="onboarding-list">
+              {ONBOARDING_STEPS.map((step, idx) => {
+                const Icon = step.icon;
+                const isActive = activeStep === idx;
+                return (
+                  <button
+                    key={step.index}
+                    type="button"
+                    className={`glass-card onboard-step-card ${isActive ? "active" : ""}`}
+                    onClick={() => setActiveStep(idx)}
+                    onMouseMove={handleCardGlow}
+                    aria-pressed={isActive}
+                  >
+                    <span className="osc-num">{step.index}</span>
+                    <div className="osc-body">
+                      <div className="osc-title">
+                        <h3>{step.title}</h3>
+                        <Icon size={16} />
+                      </div>
+                      <p>{step.summary}</p>
+                    </div>
+                  </button>
+                );
+              })}
+            </Reveal>
+
+            <Reveal direction="right" delay={80}>
+              <article
+                className="glass-card onboard-preview-card"
+                key={currentStep.index}
+                onMouseMove={handleCardGlow}
+              >
+                <div className="opc-head">
+                  <span>
+                    STEP {currentStep.index} · {currentStep.previewTag}
+                  </span>
+                  <Lock size={13} />
+                </div>
+
+                <div className="opc-body">
+                  <span className="bento-num-tag">STAGE {currentStep.index}</span>
+                  <h4>{currentStep.previewTitle}</h4>
+
+                  <div className="opc-rows">
+                    {currentStep.previewRows.map((item) => (
+                      <div className="opc-row" key={item.k}>
+                        <span>{item.k}</span>
+                        <strong>{item.v}</strong>
+                      </div>
+                    ))}
+                  </div>
+
+                  <a href={TERMINAL_URL} className="btn-orange">
+                    <span>Continue to GoPocket Terminal</span>
+                    <span className="btn-arrow-box" aria-hidden="true">
+                      <ArrowRight size={13} />
+                    </span>
+                  </a>
+                </div>
+              </article>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ ACCORDION */}
+      <section className="section faq-section" id="faq">
+        <div className="section-shell">
+          <Reveal direction="up" className="section-centered-head">
+            <span className="eyebrow-tag">05 / FREQUENTLY ASKED</span>
+            <h2>Clarity before you trade.</h2>
+            <p>
+              Answers regarding terminal access, exchange memberships, authentication and
+              illustrative preview data.
+            </p>
+          </Reveal>
+
+          <Reveal direction="up" delay={70} className="faq-stack">
             {FAQS.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <article className={`faq-card ${isOpen ? "active" : ""}`} key={faq.q}>
+                <article
+                  className={`glass-card faq-glass-row ${isOpen ? "active" : ""}`}
+                  key={faq.q}
+                >
                   <button
                     type="button"
-                    className="faq-trigger"
+                    className="faq-row-trigger"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     aria-expanded={isOpen}
                   >
-                    <span>{faq.q}</span>
-                    <span className="faq-arrow-box">
-                      <ChevronDown size={17} />
+                    <span className="faq-idx">0{idx + 1}</span>
+                    <span className="faq-q-text">{faq.q}</span>
+                    <span className="faq-plus-icon" aria-hidden="true">
+                      {isOpen ? <Minus size={15} /> : <Plus size={15} />}
                     </span>
                   </button>
                   <div className="faq-collapse" aria-hidden={!isOpen}>
@@ -446,88 +544,137 @@ export default function Home() {
                 </article>
               );
             })}
+
+            <div className="faq-bottom-cta">
+              <a className="btn-dark-pill btn-lg" href={TERMINAL_URL}>
+                Open Terminal Login <ArrowUpRight size={15} />
+              </a>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* Final Split-Glow Launch Banner */}
-      <section className="launch-banner">
-        <div className="launch-glow" aria-hidden="true" />
-        <Reveal direction="scale" className="section-shell launch-inner">
-          <div>
-            <span className="eyebrow-chip">READY TO TRADE</span>
-            <h2>Step into your GoPocket Terminal.</h2>
-            <p>Continue to zap.gopocket.in with your existing account credentials.</p>
-          </div>
-          <div className="launch-actions">
-            <a className="button button-white button-large shimmer-btn" href={TERMINAL_URL}>
-              Launch GoPocket Terminal <ArrowUpRight size={17} />
-            </a>
-            <button
-              type="button"
-              className="button button-ghost-dark button-large"
-              onClick={() => setCommandOpen(true)}
-            >
-              <Command size={15} /> Open Quick Menu
-            </button>
-          </div>
-        </Reveal>
+      {/* FINAL CTA BANNER WITH EMBER SWIRL */}
+      <section className="final-cta-section">
+        <div className="section-shell">
+          <Reveal direction="scale">
+            <div className="glass-card final-cta-card" onMouseMove={handleCardGlow}>
+              <div className="cta-swirl-bg" aria-hidden="true" />
+              <div className="final-cta-inner">
+                <span className="eyebrow-tag">06 / TERMINAL ACCESS</span>
+                <h2>
+                  Step into a sharper,
+                  <br />
+                  structured market workspace.
+                </h2>
+                <p>
+                  Continue to zap.gopocket.in with your existing GoPocket account credentials
+                  to access live markets, charts and order execution.
+                </p>
+                <div className="final-cta-actions">
+                  <a className="btn-orange btn-lg" href={TERMINAL_URL}>
+                    <span>Launch Terminal</span>
+                    <span className="btn-arrow-box" aria-hidden="true">
+                      <ArrowRight size={14} />
+                    </span>
+                  </a>
+                  <a className="btn-dark-pill btn-lg" href={TERMINAL_URL}>
+                    Login to Account
+                  </a>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
-      {/* Clean Architectural Footer */}
+      {/* MINIMAL DARK FOOTER */}
       <footer className="site-footer">
         <div className="section-shell">
-          <div className="footer-main">
-            <div className="footer-brand-block">
+          <div className="footer-top-grid">
+            <div className="footer-brand-col">
               <a className="brand" href="#home" aria-label="GoPocket home">
                 <GoPocketLogo variant="dark" className="footer-svg-logo" />
               </a>
               <p>
-                Focused trading workspace for Indian equities, derivatives and MCX
-                commodities.
+                Investing and trading made simple, disciplined and accessible across NSE,
+                BSE and MCX.
               </p>
-              <span className="footer-origin">
-                <Briefcase size={13} /> GoPocket Invest Tech Private Limited · Coimbatore, India
-              </span>
+              <address className="footer-address">
+                GoPocket Invest Tech Private Limited · 40-49, IG Towers, Devangapet 3rd
+                Street, Flower Market, Coimbatore – 641 001, Tamil Nadu, India.
+              </address>
             </div>
 
-            <div className="footer-links">
+            <div className="footer-nav-cols">
               <div>
-                <strong>Workspace</strong>
-                <a href="#terminal-stage">Terminal Preview</a>
-                <a href="#workspace">Layer Matrix</a>
-                <a href="#segments">Market Segments</a>
-              </div>
-              <div>
-                <strong>Company</strong>
-                <a href="#about">SEBI Credentials</a>
-                <a href="#onboarding">Get Started</a>
+                <strong>Navigation</strong>
+                <a href="#workspace">Workspace</a>
+                <a href="#segments">Segments</a>
+                <a href="#company">Company</a>
+                <a href="#get-started">Get Started</a>
                 <a href="#faq">FAQ</a>
               </div>
               <div>
-                <strong>Portal</strong>
-                <a href={TERMINAL_URL}>Terminal Login</a>
-                <a href="https://www.gopocket.in/" target="_blank" rel="noreferrer">
-                  gopocket.in
+                <strong>Product</strong>
+                <a href="#workspace">Multi-Layout Charts</a>
+                <a href="#workspace">Market Watchlist</a>
+                <a href="#workspace">Technical Analysis</a>
+                <a href={TERMINAL_URL}>Launch Terminal</a>
+                <a href={TERMINAL_URL}>Login</a>
+              </div>
+              <div>
+                <strong>Contact &amp; Social</strong>
+                <a href="mailto:hello@gopocket.in">hello@gopocket.in</a>
+                <a href="mailto:compliance@gopocket.in">compliance@gopocket.in</a>
+                <a href="mailto:dp@gopocket.in">dp@gopocket.in</a>
+                <a
+                  href="https://www.instagram.com/gopocket_official/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Instagram
+                </a>
+                <a href="https://x.com/GoPocket_offl" target="_blank" rel="noreferrer">
+                  X (Twitter)
+                </a>
+                <a
+                  href="https://www.youtube.com/channel/UCe1lyV5JAWvPUkLcXVWYoQQ"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  YouTube
+                </a>
+                <a
+                  href="https://www.facebook.com/Gopocketoffical/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Facebook
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="footer-disclosure">
+          <div className="footer-regulatory">
             GoPocket Invest Tech Private Limited (formerly SKY Commodities India Private
-            Limited) — SEBI Registration No. INZ000049235 · NSE Member Code 90221 · Member
-            of NSE, BSE &amp; MCX · Depository services via CDSL. Investments in securities
-            market are subject to market risks; read all related documents carefully.
+            Limited) — SEBI Registration No. INZ000049235 · NSE Member Code 90221 · BSE
+            Clearing Code 6745 · MCX Membership No. 46365 · ARN 136818 · CDSL Depository
+            service via GoPocket Invest Tech Private Limited (SEBI Reg. No. INDP5882021).
+            Investments in securities market are subject to market risks; read all the
+            related documents carefully before investing.
           </div>
 
           <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} GoPocket. All rights reserved.</span>
-            <span>Market values shown on this page are illustrative examples, not live quotes.</span>
-            <span className="footer-chart-attribution">
-              TradingView Lightweight Charts™ Copyright © 2025 TradingView, Inc.{" "}
-              <a href="https://www.tradingview.com/" target="_blank" rel="noreferrer">
-                TradingView
+            <span>
+              © {new Date().getFullYear()} GoPocket Invest Tech Private Limited. All rights
+              reserved.
+            </span>
+            <span>Market values shown on this page are illustrative DEMO data, not live quotes.</span>
+            <span>
+              GoPocket | Zap Charts™ © 2025{" "}
+              <a href="https://www.gopocket.in/" target="_blank" rel="noreferrer">
+                TradingView, Inc.
               </a>
             </span>
           </div>

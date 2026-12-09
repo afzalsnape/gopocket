@@ -41,17 +41,17 @@ export interface IndicatorDefinition {
 }
 
 export const INDICATOR_OPTIONS: IndicatorDefinition[] = [
-  { label: "EMA 9", type: "EMA", params: { period: 9 }, color: "#7629B7" },
-  { label: "EMA 20", type: "EMA", params: { period: 20 }, color: "#9854CB" },
-  { label: "EMA 50", type: "EMA", params: { period: 50 }, color: "#63209C" },
-  { label: "EMA 200", type: "EMA", params: { period: 200 }, color: "#BA8DD7" },
-  { label: "SMA", type: "SMA", params: { period: 20 }, color: "#F28C28" },
-  { label: "VWAP", type: "VWAP", params: {}, color: "#158C99" },
-  { label: "RSI", type: "RSI", params: { period: 14 }, color: "#6366F1" },
-  { label: "MACD", type: "MACD", params: { fast: 12, slow: 26, signal: 9 }, color: "#7629B7" },
-  { label: "Bollinger Bands", type: "BB", params: { period: 20, stdDev: 2 }, color: "#8A94A6" },
-  { label: "Supertrend", type: "Supertrend", params: { period: 10, multiplier: 3 }, color: "#16A36A" },
-  { label: "Volume", type: "Volume", params: {}, color: "#16A36A" },
+  { label: "EMA 9", type: "EMA", params: { period: 9 }, color: "#FF6A2B" },
+  { label: "EMA 20", type: "EMA", params: { period: 20 }, color: "#FF9E5E" },
+  { label: "EMA 50", type: "EMA", params: { period: 50 }, color: "#F59E0B" },
+  { label: "EMA 200", type: "EMA", params: { period: 200 }, color: "#A1A1AA" },
+  { label: "SMA", type: "SMA", params: { period: 20 }, color: "#FF4500" },
+  { label: "VWAP", type: "VWAP", params: {}, color: "#38BDF8" },
+  { label: "RSI", type: "RSI", params: { period: 14 }, color: "#FF6A2B" },
+  { label: "MACD", type: "MACD", params: { fast: 12, slow: 26, signal: 9 }, color: "#FF9E5E" },
+  { label: "Bollinger Bands", type: "BB", params: { period: 20, stdDev: 2 }, color: "#71717A" },
+  { label: "Supertrend", type: "Supertrend", params: { period: 10, multiplier: 3 }, color: "#22C55E" },
+  { label: "Volume", type: "Volume", params: {}, color: "#22C55E" },
 ];
 
 export interface InstrumentDef {

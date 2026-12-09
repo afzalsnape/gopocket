@@ -109,10 +109,10 @@ export function MarketSegmentDashboard({ activeId, terminalUrl }: MarketSegmentD
 const CHART_TIMEFRAMES: Timeframe[] = ["1m", "5m", "15m", "30m", "1H", "1D", "1W", "1M"];
 const VOLUME_PANE = ["volume"];
 const MARKET_OVERLAYS: IndicatorOverlay[] = [
-  { id: "EMA 9", type: "EMA", params: { period: 9 }, color: "#A56AF2", enabled: true },
-  { id: "EMA 20", type: "EMA", params: { period: 20 }, color: "#7629B7", enabled: true },
-  { id: "EMA 50", type: "EMA", params: { period: 50 }, color: "#B894E8", enabled: true },
-  { id: "VWAP", type: "VWAP", params: {}, color: "#F28C28", enabled: true },
+  { id: "EMA 9", type: "EMA", params: { period: 9 }, color: "#FF6A2B", enabled: true },
+  { id: "EMA 20", type: "EMA", params: { period: 20 }, color: "#FF9E5E", enabled: true },
+  { id: "EMA 50", type: "EMA", params: { period: 50 }, color: "#A1A1AA", enabled: true },
+  { id: "VWAP", type: "VWAP", params: {}, color: "#38BDF8", enabled: true },
 ];
 
 function formatCurrency(value: number, decimals = 2) {
@@ -165,10 +165,10 @@ function ChartIndicatorLegend({ commodity = false }: { commodity?: boolean }) {
   return (
     <div className="ms-chart-legend">
       {[
-        ["EMA 9", commodity ? "#F28C28" : "#A56AF2"],
-        ["EMA 20", "#7629B7"],
-        ["EMA 50", "#B894E8"],
-        ["VWAP", commodity ? "#FFC15E" : "#F28C28"],
+        ["EMA 9", commodity ? "#FF6A2B" : "#FF6A2B"],
+        ["EMA 20", commodity ? "#FF9E5E" : "#FF9E5E"],
+        ["EMA 50", "#A1A1AA"],
+        ["VWAP", "#38BDF8"],
       ].map(([label, color]) => (
         <span key={label}><i style={{ backgroundColor: color }} />{label}</span>
       ))}
@@ -651,7 +651,7 @@ function CommodityDashboard() {
             timeframe={timeframe}
             overlays={MARKET_OVERLAYS.map((overlay, index) => ({
               ...overlay,
-              color: ["#F28C28", "#7629B7", "#B894E8", "#FFC15E"][index],
+              color: ["#FF6A2B", "#FF9E5E", "#A1A1AA", "#38BDF8"][index],
             }))}
             subPanes={VOLUME_PANE}
             isActive

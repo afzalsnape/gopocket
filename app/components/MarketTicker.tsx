@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { ChartWatermark } from "./trading/ChartWatermark";
 
 interface TickerItem {
   name: string;
@@ -14,15 +13,6 @@ interface TickerItem {
 }
 
 const TICKER_ITEMS: TickerItem[] = [
-  {
-    name: "SENSEX",
-    segment: "BSE",
-    value: "83,723.97",
-    change: "+356.60",
-    percent: "+0.43%",
-    up: true,
-    spark: "M1 16 L8 13 L15 14 L22 9 L29 10 L36 5 L43 7 L50 2"
-  },
   {
     name: "NIFTY 50",
     segment: "NSE",
@@ -40,6 +30,15 @@ const TICKER_ITEMS: TickerItem[] = [
     percent: "+0.82%",
     up: true,
     spark: "M1 17 L8 14 L15 12 L22 13 L29 7 L36 6 L43 3 L50 2"
+  },
+  {
+    name: "SENSEX",
+    segment: "BSE",
+    value: "83,723.97",
+    change: "+356.60",
+    percent: "+0.43%",
+    up: true,
+    spark: "M1 16 L8 13 L15 14 L22 9 L29 10 L36 5 L43 7 L50 2"
   },
   {
     name: "NIFTY IT",
@@ -71,38 +70,44 @@ const TICKER_ITEMS: TickerItem[] = [
   {
     name: "HDFCBANK",
     segment: "EQ",
-    value: "1,859.25",
+    value: "1,678.40",
     change: "+18.40",
-    percent: "+1.00%",
+    percent: "+1.11%",
     up: true,
     spark: "M1 15 L8 13 L15 14 L22 10 L29 8 L36 7 L43 4 L50 3"
+  },
+  {
+    name: "GOLD",
+    segment: "MCX",
+    value: "72,450.00",
+    change: "+310.00",
+    percent: "+0.43%",
+    up: true,
+    spark: "M1 14 L8 12 L15 11 L22 10 L29 7 L36 8 L43 4 L50 3"
   }
 ];
 
 function TickerCard({ item }: { item: TickerItem }) {
   return (
-    <div className="ticker-card">
-      <div className="ticker-meta">
-        <span className="ticker-name">{item.name}</span>
-        <span className="ticker-seg">{item.segment}</span>
+    <div className="trust-ticker-pill">
+      <div className="ttp-meta">
+        <span className="ttp-name">{item.name}</span>
+        <span className="ttp-seg">{item.segment}</span>
       </div>
-      <div className="ticker-spark-wrap">
-        <svg
-          className={`ticker-spark ${item.up ? "up" : "down"}`}
-          width="52"
-          height="20"
-          viewBox="0 0 52 20"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path d={item.spark} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <ChartWatermark size="micro" />
-      </div>
-      <div className="ticker-values">
+      <svg
+        className={`ttp-spark ${item.up ? "up" : "down"}`}
+        width="44"
+        height="16"
+        viewBox="0 0 52 20"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d={item.spark} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <div className="ttp-values">
         <strong>{item.value}</strong>
-        <span className={`market-change ${item.up ? "positive" : "negative"}`}>
-          {item.up ? <ArrowUpRight size={12} /> : <ArrowDownRight size={12} />}
+        <span className={`ttp-chg ${item.up ? "pos" : "neg"}`}>
+          {item.up ? <ArrowUpRight size={11} /> : <ArrowDownRight size={11} />}
           {item.percent}
         </span>
       </div>
@@ -111,27 +116,26 @@ function TickerCard({ item }: { item: TickerItem }) {
 }
 
 /**
- * Infinite dual-track marquee displaying illustrative market snapshots.
+ * Cryptox-style centered trust line + slow infinite market snapshot marquee.
  */
 export function MarketTicker() {
   return (
-    <section className="market-strip" aria-label="Illustrative market examples">
-      <div className="market-strip-bar">
-        <div className="market-strip-heading">
-          <span className="live-indicator" />
-          <span>MARKET SNAPSHOT</span>
-          <small>Illustrative values</small>
-        </div>
+    <section className="trust-strip-section" aria-label="Illustrative market snapshot">
+      <div className="section-shell">
+        <p className="trust-strip-caption">
+          Regulated multi-exchange access across <strong>NSE, BSE, MCX &amp; CDSL</strong> ·{" "}
+          <span>Market Snapshot (Illustrative Demo Data)</span>
+        </p>
+      </div>
 
-        <div className="ticker-viewport">
-          <div className="ticker-track">
-            {TICKER_ITEMS.map((item) => (
-              <TickerCard key={`a-${item.name}`} item={item} />
-            ))}
-            {TICKER_ITEMS.map((item) => (
-              <TickerCard key={`b-${item.name}`} item={item} />
-            ))}
-          </div>
+      <div className="ticker-viewport">
+        <div className="ticker-track">
+          {TICKER_ITEMS.map((item) => (
+            <TickerCard key={`a-${item.name}`} item={item} />
+          ))}
+          {TICKER_ITEMS.map((item) => (
+            <TickerCard key={`b-${item.name}`} item={item} />
+          ))}
         </div>
       </div>
     </section>
